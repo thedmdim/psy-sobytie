@@ -156,6 +156,8 @@
 
 .program-hero-cta {
   display: inline-block;
+  flex: 1 1 0;
+  text-align: center;
   padding-left: 2.5rem;
   padding-right: 2.5rem;
   border-radius: 4rem;
@@ -174,8 +176,10 @@
   color: #2B4181;
 }
 
-.program-hero-cta-secondary {
+.program-hero-cta-kids {
   display: inline-block;
+  flex: 1 1 0;
+  text-align: center;
   padding-left: 2.5rem;
   padding-right: 2.5rem;
   border-radius: 4rem;
@@ -189,8 +193,30 @@
   text-decoration: none;
 }
 
-.program-hero-cta-secondary:hover {
+.program-hero-cta-kids:hover {
   background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+.program-hero-cta-individual {
+  display: inline-block;
+  flex: 1 1 100%;
+  text-align: center;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  border-radius: 4rem;
+  background: #2B4181;
+  border: none;
+  color: #fff;
+  font-family: 'Avenir Next', 'Avenir', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  height: auto;
+  text-decoration: none;
+}
+
+.program-hero-cta-individual:hover {
+  background: #1f3163;
   color: #fff;
 }
 
