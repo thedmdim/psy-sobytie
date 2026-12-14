@@ -401,6 +401,7 @@
   {{ end }}
 
   {{/* SIGNUP */}}
+  {{ partial "contacts.html" . }}
   {{ $form := .Params.signup_form }}
   {{ $isBeauty := or (in .File.Dir "beautiful-childhood") (in .File.Dir "beautiful-growing-up") }}
   <section class="section contact-hero" id="contact">
