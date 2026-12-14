@@ -60,7 +60,9 @@
         {{ if in .File.Dir "beautiful-growing-up" }}
         <a class="button program-hero-cta-kids" href="/programs/beautiful-childhood/">Детям до 12 лет</a>
         {{ end }}
+        {{ if or (in .File.Dir "beautiful-growing-up") (in .File.Dir "beautiful-childhood") }}
         <a class="button program-hero-cta-individual" href="/specialists/">Индивидуальная работа</a>
+        {{ end }}
       </div>
       <div class="program-hero-social">
         <a href="https://max.ru/u/f9LHodD0cOIr6aupZrWx1mgJsrWmwwvg1N88_p7ub2uqwVCqJakClXFBXPw">
@@ -399,6 +401,7 @@
   {{ end }}
 
   {{/* SIGNUP */}}
+  {{ partial "contacts.html" . }}
   {{ $form := .Params.signup_form }}
   {{ $isBeauty := or (in .File.Dir "beautiful-childhood") (in .File.Dir "beautiful-growing-up") }}
   <section class="section contact-hero" id="contact">
