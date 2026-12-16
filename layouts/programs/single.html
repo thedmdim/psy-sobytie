@@ -25,14 +25,14 @@
       </div>
       <div class="navbar-menu" id="programNavbar">
         <div class="navbar-start program-navbar-items">
+          {{ with .Params.results }}<a class="navbar-item" href="#results">Результаты</a>{{ end }}
           {{ with .Params.why_effective }}<a class="navbar-item" href="#format">Формат</a>{{ end }}
           {{ with .Params.topics }}<a class="navbar-item" href="#groups">С чем работаем</a>{{ end }}
           {{ with .Params.specialists }}<a class="navbar-item" href="#specialists">Специалисты</a>{{ end }}
           {{ with .Params.pricing }}<a class="navbar-item" href="#pricing">Стоимость</a>{{ end }}
           {{ with .Params.schedule }}<a class="navbar-item" href="#schedule">Расписание</a>{{ end }}
-          {{ with .Params.results }}<a class="navbar-item" href="#results">Результаты</a>{{ end }}
           {{ with .Params.reviews }}<a class="navbar-item" href="#reviews">Отзывы</a>{{ end }}
-          <a class="navbar-item" href="#contact">Контакты</a>
+          <a class="navbar-item" href="#contacts">Контакты</a>
         </div>
       </div>
     </div>
@@ -92,6 +92,47 @@
           {{ partial "responsive-image.html" (dict "img" . "alt" "" "width" 800) }}
         {{ end }}
       </figure>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* RESULTS */}}
+  {{ with .Params.results }}
+  <section class="section" id="results">
+    <div class="container">
+      <h2 class="title is-3">{{ .title }}</h2>
+      {{ with .intro }}<p class="has-text-grey-dark mb-5">{{ . }}</p>{{ end }}
+      {{ with .categories }}
+      <div class="columns is-multiline">
+        {{ range . }}
+        <div class="column is-half">
+          <div class="box">
+            <h3 class="title is-6">{{ .name }}</h3>
+            {{ with .items }}
+            <ul>
+              {{ range . }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+      {{ else }}
+      {{ with .images }}
+      <div class="program-carousel" data-carousel>
+        <button class="program-carousel-nav program-carousel-nav-prev is-size-5" type="button" aria-label="Назад" data-carousel-prev>&#8249;</button>
+        <div class="program-carousel-track" data-carousel-track>
+          {{ range . }}
+          <figure class="program-carousel-slide has-text-centered">
+            <img src="{{ .image }}" alt="{{ .caption | default "" }}" loading="lazy">
+            {{ with .caption }}<figcaption class="is-size-7">{{ . }}</figcaption>{{ end }}
+          </figure>
+          {{ end }}
+        </div>
+        <button class="program-carousel-nav program-carousel-nav-next is-size-5" type="button" aria-label="Вперёд" data-carousel-next>&#8250;</button>
+      </div>
+      {{ end }}
       {{ end }}
     </div>
   </section>
@@ -265,47 +306,6 @@
       <ul class="program-schedule-notes has-text-grey-dark">
         {{ range . }}<li>{{ . }}</li>{{ end }}
       </ul>
-      {{ end }}
-    </div>
-  </section>
-  {{ end }}
-
-  {{/* RESULTS */}}
-  {{ with .Params.results }}
-  <section class="section has-background-white" id="results">
-    <div class="container">
-      <h2 class="title is-3">{{ .title }}</h2>
-      {{ with .intro }}<p class="has-text-grey-dark mb-5">{{ . }}</p>{{ end }}
-      {{ with .categories }}
-      <div class="columns is-multiline">
-        {{ range . }}
-        <div class="column is-half">
-          <div class="box">
-            <h3 class="title is-6">{{ .name }}</h3>
-            {{ with .items }}
-            <ul>
-              {{ range . }}<li>{{ . }}</li>{{ end }}
-            </ul>
-            {{ end }}
-          </div>
-        </div>
-        {{ end }}
-      </div>
-      {{ else }}
-      {{ with .images }}
-      <div class="program-carousel" data-carousel>
-        <button class="program-carousel-nav program-carousel-nav-prev is-size-5" type="button" aria-label="Назад" data-carousel-prev>&#8249;</button>
-        <div class="program-carousel-track" data-carousel-track>
-          {{ range . }}
-          <figure class="program-carousel-slide has-text-centered">
-            <img src="{{ .image }}" alt="{{ .caption | default "" }}" loading="lazy">
-            {{ with .caption }}<figcaption class="is-size-7">{{ . }}</figcaption>{{ end }}
-          </figure>
-          {{ end }}
-        </div>
-        <button class="program-carousel-nav program-carousel-nav-next is-size-5" type="button" aria-label="Вперёд" data-carousel-next>&#8250;</button>
-      </div>
-      {{ end }}
       {{ end }}
     </div>
   </section>

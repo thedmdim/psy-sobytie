@@ -311,6 +311,19 @@
   font-weight: 600;
 }
 .program-accordion-trigger::-webkit-details-marker { display: none; }
+.program-accordion-trigger::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0;
+  height: 0;
+  border-left: 0.5rem solid currentColor;
+  border-top: 0.4rem solid transparent;
+  border-bottom: 0.4rem solid transparent;
+  transition: transform 0.25s ease;
+}
+.program-accordion-item[open] .program-accordion-trigger::before {
+  transform: rotate(90deg);
+}
 .program-accordion-icon {
   flex: 0 0 auto;
   display: flex;
@@ -760,14 +773,37 @@
   background-image: linear-gradient(135deg, #b39ddb, #2B4181);
 }
 
-/* Результаты: градиентные карточки категорий + галочки */
-.program-page--cards #results .box {
+/* Результаты: градиентный блок + белые карточки категорий + галочки */
+.program-page--cards #results > .container {
   background: linear-gradient(160deg, #67b5e4 0%, #4fc3f7 50%, #b39ddb 100%);
   color: #fff;
 }
 
-.program-page--cards #results .box .title {
+.program-page--cards #results > .container > .title {
   color: #fff;
+}
+
+.program-page--cards #results > .container > p {
+  color: #fff;
+}
+
+.program-page--cards #results .box {
+  background: #fff;
+  color: #363636;
+}
+
+.program-page--cards #results .box .title {
+  color: #363636;
+  font-size: 2rem;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+@media (max-width: 768px) {
+  .program-page--cards #results .box .title {
+    font-size: 1.5rem;
+  }
 }
 
 .program-page--cards #results .box ul {
@@ -788,7 +824,7 @@
   left: 0;
   top: 0;
   font-weight: 700;
-  color: #fff;
+  color: #4fc3f7;
 }
 
 /* --- пункты с эмодзи (почему эффективна) --- */
